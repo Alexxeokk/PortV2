@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>DevSpace</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="imagens/ICON.PNG" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+
+<body>
+    <nav>
+        <div class="navbar">
+            <div class="logo">
+                <a href="#">
+                    <img src="imagens/ICON.PNG" alt="Logo" class="logo-img">
+                    DevSpace</a>
+            </div>
+            <ul class="menu">
+                <li><a href="#" data-target="home">Início</a></li>
+                <li><a href="#" data-target="about">Sobre</a></li>
+                <li><a href="#" data-target="skills">Habilidades</a></li>
+                <li><a href="#" data-target="projects">Projetos</a></li>
+                <li><a href="#" data-target="services">Serviços</a></li>
+                <li><a href="#" data-target="contact">Contatos</a></li>
+            </ul>
+            <div class="media-icons">
+                <a href="https://github.com/Alexxeokk" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/andr%C3%A9-lu%C3%ADs2025/" target="_blank"><i
+                        class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seções como slides -->
+    <main>
+        <section id="home" class="home active">
+            <canvas class="stars-canvas"></canvas>
+            <div class="home-content">
+                <div class="text">
+                    <div class="text-one">OLÁ</div>
+                    <div class="text-two">ANDRÉ LUIS</div>
+                    <div class="text-three">ANALISTA DE TI</div>
+                    <div class="text-four">PROGRAMADOR FULL-STACK</div>
+                    <div class="text-five">BRASIL</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about" id="about">
+            <canvas class="stars-canvas"></canvas>
+            <div class="content">
+                <div class="title">
+                    <span>Sobre Mim</span>
+                </div>
+                <div class="mindmap">
+                    <!-- Bloco central -->
+                    <div class="center" id="center">
+                        <img src="imagens/andre2.png" alt="Minha Foto">
+                        <a href="André_Luis_-_Analista_curriculo.pdf" download class="download-btn">
+                            Baixar Currículo
+                        </a>
+                    </div>
+                    <!-- SVG com ramificações (será gerado dinamicamente) -->
+                    <svg class="connections" xmlns="http://www.w3.org/2000/svg"></svg>
+                    <!-- Cards -->
+                    <div class="card branch">
+                        <i class="fas fa-gamepad"></i>
+                        <h3>Jogos</h3>
+                        <p>Paixão por RPGs e aventuras.</p>
+                    </div>
+                    <div class="card branch">
+                        <i class="fas fa-brain"></i>
+                        <h3>Cultura Geek</h3>
+                        <p>Tecnologia, quadrinhos e animes.</p>
+                    </div>
+                    <div class="card branch">
+                        <i class="fas fa-database"></i>
+                        <h3>Banco de Dados</h3>
+                        <p>MySQL, PostgreSQL e otimização.</p>
+                    </div>
+                    <div class="card branch">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Front-End</h3>
+                        <p>Interfaces modernas com HTML, CSS, JS e Vue.js.</p>
+                    </div>
+                    <div class="card branch">
+                        <i class="fas fa-server"></i>
+                        <h3>Analista de TI</h3>
+                        <p>Infraestrutura, bancos de dados e suporte.</p>
+                    </div>
+                    <div class="card branch">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Back-End / Python</h3>
+                        <p>Aplicações escaláveis com Python e Django.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="skills" id="skills">
+            <canvas class="stars-canvas"></canvas>
+            <div class="content">
+                <div class="title">
+                    <span>Minhas Habilidades</span>
+                </div>
+
+                <div class="skills-details">
+                    <!-- Habilidades Técnicas -->
+                    <div class="text">
+                        <div class="topic">Habilidades Técnicas</div>
+
+                        <div class="skill">
+                            <span><i class="fab fa-html5"></i> HTML</span>
+                            <div class="progress">
+                                <div class="progress-bar" data-width="95%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fab fa-css3-alt"></i> CSS</span>
+                            <div class="progress">
+                                <div class="progress-bar" data-width="90%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fab fa-js-square"></i> JavaScript</span>
+                            <div class="progress">
+                                <div class="progress-bar" data-width="85%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fab fa-vuejs"></i> Vue.js</span>
+                            <div class="progress">
+                                <div class="progress-bar" data-width="80%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fab fa-python"></i> Python / Django</span>
+                            <div class="progress">
+                                <div class="progress-bar" data-width="75%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div class="text">
+                        <div class="topic">Habilidades Interpessoais</div>
+
+                        <div class="skill">
+                            <span><i class="fas fa-comments"></i>Pensamento Critico</span>
+                            <div class="progress">
+                                <div class="progress-bar soft" data-width="90%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fas fa-clock"></i>Gestão de Tempo</span>
+                            <div class="progress">
+                                <div class="progress-bar soft" data-width="85%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fas fa-lightbulb"></i>Capacidade Analítica</span>
+                            <div class="progress">
+                                <div class="progress-bar soft" data-width="80%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fas fa-sync-alt"></i>Inovação e Criatividad</span>
+                            <div class="progress">
+                                <div class="progress-bar soft" data-width="85%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                        <div class="skill">
+                            <span><i class="fas fa-chess-king"></i>Liderança</span>
+                            <div class="progress">
+                                <div class="progress-bar soft" data-width="75%" style="width: 0;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+<section class="projects" id="projects">
+    <canvas class="stars-canvas"></canvas>
+    <div class="content">
+        <div class="title"><span>Meus Projetos</span></div>
+
+        <!-- Projeto Fashion Fast -->
+        <div class="boxes">
+
+           <!-- Projeto Fashion Fast -->
+<div class="project-box">
+    <div class="box-header" style="color: #EF0056;">
+        <div class="icon"><i class="fas fa-tshirt"></i></div>
+        <div class="topic">FASHION-FAST</div>
+    </div>
+    <div class="header-line" style="background-color:#EF0056;"></div>
+    <p class="texto">Um catálogo de moda moderno com sistema dinâmico de detalhes, desenvolvido com HTML, CSS e JavaScript.</p>
+    <a href="https://alexxeokk.github.io/Fasion-fast/" target="_blank" style="color: #EF0056;">VEJA EM GitHub Pages</a>
+</div>
+
+<!-- Projeto Mestre Cuca -->
+<div class="project-box">
+    <div class="box-header" style="color: #fffb00;">
+        <div class="icon"><i class="fas fa-utensils"></i></div>
+        <div class="topic">MESTRE-CUCA</div>
+    </div>
+    <div class="header-line" style="background-color:#fffb00;"></div>
+    <p class="texto">Aplicativo de receitas interativo com favoritos e categorias, utilizando JavaScript e armazenamento local.</p>
+    <a href="https://alexxeokk.github.io/Mestre-cuca-main/" target="_blank" style="color:#fffb00;">VEJA EM GitHub Pages</a>
+</div>
+
+<!-- Projeto Fast Burger -->
+<div class="project-box">
+    <div class="box-header" style="color: #ff5722;">
+        <div class="icon"><i class="fas fa-hamburger"></i></div>
+        <div class="topic">FAST-BURGER</div>
+    </div>
+    <div class="header-line" style="background-color:#ff5722;"></div>
+    <p class="texto">Site de hamburgueria com layout moderno e apresentação de cardápio, desenvolvido com HTML, CSS e JavaScript.</p>
+    <a href="https://alexxeokk.github.io/fastburger/" target="_blank" style="color:#ff5722;">VEJA EM GitHub Pages</a>
+</div>
+
+<!-- Projeto Gym Life -->
+<div class="project-box">
+    <div class="box-header" style="color: #00c853;">
+        <div class="icon"><i class="fas fa-dumbbell"></i></div>
+        <div class="topic">GYM-LIFE</div>
+    </div>
+    <div class="header-line" style="background-color:#00c853;"></div>
+    <p class="texto">Sistema de academia com página de aulas e estrutura voltada para organização de treinos e turmas.</p>
+    <a href="https://alexxeokk.github.io/gymlife/classes.html" target="_blank" style="color:#00c853;">VEJA EM GitHub Pages</a>
+</div>
+
+<!-- Projeto Fast Travel -->
+<div class="project-box">
+    <div class="box-header" style="color: #0091ea;">
+        <div class="icon"><i class="fas fa-plane"></i></div>
+        <div class="topic">FAST-TRAVEL</div>
+    </div>
+    <div class="header-line" style="background-color:#0091ea;"></div>
+    <p class="texto">Site de viagens com layout moderno para apresentação de destinos e pacotes turísticos.</p>
+    <a href="https://alexxeokk.github.io/fasttravel/" target="_blank" style="color:#0091ea;">VEJA EM GitHub Pages</a>
+</div>
+
+</div>
+</div>
+</section>
+
+
+
+        <section class="services" id="services">
+            <canvas class="stars-canvas"></canvas>
+            <div class="content">
+                <div class="title"><span>Meus Serviços</span></div>
+                <div class="service-cards">
+
+                    <!-- Serviço Front-End -->
+                    <div class="service-card">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Desenvolvimento Front-End</h3>
+                        <p>Criação de interfaces modernas, responsivas e interativas usando HTML, CSS, JavaScript e
+                            Vue.js.</p>
+                    </div>
+
+                    <!-- Serviço Back-End -->
+                    <div class="service-card">
+                        <i class="fas fa-server"></i>
+                        <h3>Desenvolvimento Back-End</h3>
+                        <p>Construção de sistemas robustos e escaláveis com Python, Django e bancos de dados
+                            relacionais.</p>
+                    </div>
+
+                    <!-- Serviço Suporte TI -->
+                    <div class="service-card">
+                        <i class="fas fa-tools"></i>
+                        <h3>Suporte e Análise de TI</h3>
+                        <p>Monitoramento de sistemas, administração de redes e suporte especializado para empresas.</p>
+                    </div>
+
+                    <!-- Serviço Automação -->
+                    <div class="service-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>Automação de Processos</h3>
+                        <p>Criação de scripts e soluções inteligentes para reduzir tarefas manuais e aumentar
+                            produtividade.</p>
+                    </div>
+
+                    <!-- Serviço Cloud -->
+                    <div class="service-card">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud e DevOps</h3>
+                        <p>Deploy e hospedagem de aplicações com AWS e Docker, garantindo segurança e performance.</p>
+                    </div>
+
+                    <!-- Serviço Projetos Personalizados -->
+                    <div class="service-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <h3>Projetos Personalizados</h3>
+                        <p>Desenvolvimento sob medida de sistemas, sites e soluções conforme a necessidade do cliente.
+                        </p>
+                    </div>
+
+                    <!-- Novo Serviço: Consultoria -->
+                    <div class="service-card">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Consultoria em TI</h3>
+                        <p>Aconselhamento estratégico para empresas sobre melhores práticas em tecnologia e inovação.
+                        </p>
+                    </div>
+
+                    <!-- Novo Serviço: Treinamentos -->
+                    <div class="service-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Treinamentos e Workshops</h3>
+                        <p>Capacitação de equipes em programação, boas práticas de TI e novas tecnologias do mercado.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="contact" class="contact">
+            <canvas class="stars-canvas"></canvas>
+            <div class="content">
+                <div class="title"><span>Contatos</span></div>
+                <div class="text">
+                    <div class="topic">VAMOS TRABALHAR JUNTOS?</div>
+                    <p>Se você precisa de um site moderno/Analista/Programador 👇</p>
+                    <div class="button">
+                        <a href="https://wa.me/5511994486408" target="_blank"><button>WhatsApp</button></a>
+                        <a href="mailto:andrealvess1806@gmail.com"><button>Email</button></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
