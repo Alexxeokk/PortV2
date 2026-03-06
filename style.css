@@ -1267,5 +1267,362 @@ section .content, .about-details, .skills-details, .service-cards {
     border-radius: 2px;
 }
 
+/* Adições para responsividade completa */
 
+/* Ajustes gerais para telas menores */
+@media (max-width: 1190px) {
+  .contact .text {
+    max-width: 85%;
+  }
+}
 
+@media (max-width: 1000px) {
+  .home .home-content {
+    width: 80%;
+    margin-left: 10%;
+  }
+
+  .skills .content {
+    width: 95%;
+  }
+
+  .services .boxes {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .home {
+    background-position: center, center bottom;
+    background-size: cover, 90% auto;
+  }
+
+  .home .home-content {
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .home .text-two {
+    font-size: 60px;
+  }
+
+  .home .text-three,
+  .home .text-four {
+    font-size: 35px;
+  }
+
+  .home .text-five {
+    font-size: 20px;
+  }
+
+  .about .left img {
+    height: 300px;
+    width: 300px;
+  }
+
+  .about-details .right p {
+    font-size: 16px;
+  }
+
+  .skills-details .experience .num {
+    font-size: 60px;
+  }
+
+  .skills-details .boxes .per {
+    font-size: 50px;
+  }
+}
+
+@media (max-width: 750px) {
+  .contact .text {
+    max-width: 100%;
+  }
+
+  .contact .topic {
+    font-size: 22px;
+  }
+
+  .contact p {
+    font-size: 14px;
+  }
+
+  .contact .button a button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .logo img {
+    width: 30px;
+  }
+
+  .logo a {
+    font-size: 20px;
+  }
+
+  nav .navbar .logo a {
+    font-size: 28px;
+  }
+
+  .navbar .menu a {
+    font-size: 20px;
+    margin: 12px 0;
+  }
+
+  .home {
+    background-position: center, center;
+    background-size: cover, cover;
+  }
+
+  .home .text-one {
+    font-size: 20px;
+  }
+
+  .home .text-two {
+    font-size: 50px;
+  }
+
+  .home .text-three,
+  .home .text-four {
+    font-size: 30px;
+  }
+
+  .home .text-five {
+    font-size: 18px;
+  }
+
+  .home .button button {
+    font-size: 20px;
+    padding: 6px 12px;
+  }
+
+  section .title span {
+    font-size: 25px;
+  }
+
+  section .topic {
+    font-size: 22px;
+  }
+
+  .about-details .right {
+    width: 100%;
+  }
+
+  .skills .content {
+    padding: 20px 0;
+  }
+
+  .skills-details .text .topic {
+    font-size: 22px;
+  }
+
+  .skills-details .skill span {
+    font-size: 16px;
+  }
+
+  .skills-details .boxes .topic {
+    font-size: 16px;
+  }
+
+  .skills-details .boxes p {
+    font-size: 12px;
+  }
+
+  .services .title span {
+    font-size: 24px;
+  }
+
+  .service-card h3 {
+    font-size: 18px;
+  }
+
+  .service-card p {
+    font-size: 13px;
+  }
+
+  footer .text span {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  section .content {
+    width: 95%;
+  }
+
+  .home .text-two {
+    font-size: 45px;
+  }
+
+  .home .text-three,
+  .home .text-four {
+    font-size: 28px;
+  }
+
+  .about-photo img {
+    width: 280px;
+    height: 280px;
+  }
+
+  .download-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+
+  .about-cards .card {
+    padding: 15px;
+  }
+
+  .about-cards .card i {
+    font-size: 30px;
+  }
+
+  .skills-details .experience .num {
+    font-size: 50px;
+  }
+
+  .skills-details .experience .exp {
+    font-size: 16px;
+  }
+
+  .service-cards {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    padding: 20px;
+  }
+
+  .service-card i {
+    font-size: 35px;
+  }
+}
+
+@media (max-width: 500px) {
+  .home .text-two {
+    font-size: 40px;
+  }
+
+  .home .text-three,
+  .home .text-four {
+    font-size: 25px;
+  }
+
+  .home .text-five {
+    font-size: 16px;
+  }
+
+  .home .button button {
+    font-size: 18px;
+    padding: 6px 10px;
+  }
+
+  .about .left img {
+    height: 250px;
+    width: 250px;
+  }
+
+  section .button button {
+    font-size: 20px;
+    padding: 6px 12px;
+  }
+
+  .skills-details .boxes .per {
+    font-size: 40px;
+  }
+
+  .contact .title span {
+    font-size: 30px;
+  }
+
+  .contact .topic {
+    font-size: 20px;
+  }
+
+  .contact p {
+    font-size: 13px;
+  }
+
+  .contact .button a button {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  nav .navbar {
+    width: 95%;
+  }
+
+  nav .menu-btn,
+  .navbar .menu .cancel-btn {
+    right: 20px;
+    font-size: 18px;
+  }
+
+  .home .home-content {
+    padding: 0 10px;
+  }
+
+  .home .text-one {
+    font-size: 18px;
+  }
+
+  .home .text-two {
+    font-size: 35px;
+  }
+
+  .home .text-three,
+  .home .text-four {
+    font-size: 22px;
+  }
+
+  .about-photo img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .skills-details .boxes .box {
+    padding: 15px;
+  }
+
+  .skills-details .boxes .icon {
+    font-size: 30px;
+  }
+
+  .skills-details .boxes .topic {
+    font-size: 18px;
+  }
+
+  .service-card {
+    padding: 15px;
+  }
+
+  .service-card i {
+    font-size: 30px;
+  }
+
+  .service-card h3 {
+    font-size: 16px;
+  }
+
+  .service-card p {
+    font-size: 12px;
+  }
+
+  footer {
+    padding: 20px 0;
+  }
+
+  footer .text span {
+    font-size: 14px;
+  }
+
+  .scroll-button a {
+    padding: 5px 10px;
+    font-size: 16px;
+    bottom: 10px;
+    right: 10px;
+  }
+}
