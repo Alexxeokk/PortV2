@@ -3,9 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll(".menu a");
   let current = document.querySelector("section.active");
 
-  // =============================
-  // Função para animar Skills
-  // =============================
   function animateSkills() {
     const skillsSection = document.getElementById("skills");
     if (skillsSection.classList.contains("active")) {
@@ -18,9 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // =============================
-  // Função para animar cards do Sobre
-  // =============================
   function animateAboutCards() {
     const aboutSection = document.getElementById("about");
     if (aboutSection.classList.contains("active")) {
@@ -33,9 +27,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // =============================
-  // Função para trocar seções
-  // =============================
   function changeSection(targetId) {
     const targetSection = document.getElementById(targetId);
 
@@ -53,9 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // =============================
-  // Navegação do menu
-  // =============================
   links.forEach(link => {
     link.addEventListener("click", e => {
       e.preventDefault();
@@ -64,9 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // =============================
-  // Sticky Navbar + Scroll Button
-  // =============================
   let nav = document.querySelector("nav");
   let scrollBtn = document.querySelector(".scroll-button a");
 
@@ -80,9 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // =============================
-  // Side Navigation Menu
-  // =============================
   let body = document.querySelector("body");
   let navBar = document.querySelector(".navbar");
   let menuBtn = document.querySelector(".menu-btn");
@@ -117,14 +99,10 @@ document.addEventListener("DOMContentLoaded", () => {
     link.addEventListener("click", hideNavMenu);
   });
 
-  // Executa animações se já ativos
   animateSkills();
   animateAboutCards();
 });
 
-// =============================
-// Animação dos projetos ao rolar
-// =============================
 document.addEventListener("DOMContentLoaded", () => {
   const projectBoxes = document.querySelectorAll(".projects .box");
 
@@ -142,9 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
   animateProjects();
 });
 
-// =============================
-// Observer para cards e serviços
-// =============================
 document.addEventListener("DOMContentLoaded", () => {
   const projectBoxes = document.querySelectorAll(".projects .box");
   const serviceCards = document.querySelectorAll(".service-card");
@@ -163,9 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
   serviceCards.forEach(card => observer.observe(card));
 });
 
-// =============================
-// Fundo Estrelado
-// =============================
 document.addEventListener('DOMContentLoaded', () => {
   const starsContainers = document.querySelectorAll('.stars');
   starsContainers.forEach(container => {
@@ -300,9 +272,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll(".stars-canvas").forEach(canvas => initStars(canvas));
 });
 
-// =============================
-// Mindmap com ramificações
-// =============================
 function renderMindmap() {
   const mindmap = document.querySelector('.mindmap');
   if (!mindmap) return;
@@ -312,56 +281,84 @@ function renderMindmap() {
   const branches = document.querySelectorAll('.branch');
   if (!centerImg || branches.length === 0) return;
 
+  if (window.innerWidth <= 768) {
+    svg.innerHTML = "";
+
+    const container = document.createElement("div");
+    container.style.display = "flex";
+    container.style.flexDirection = "column";
+    container.style.gap = "10px";
+    container.style.marginTop = "20px";
+
+    branches.forEach(card => {
+      const item = document.createElement("div");
+      item.style.background = "rgba(255,255,255,0.1)";
+      item.style.padding = "12px";
+      item.style.borderRadius = "10px";
+      item.style.color = "#fff";
+      item.style.display = "flex";
+      item.style.alignItems = "center";
+      item.style.gap = "10px";
+
+      const icon = card.querySelector("i") ? card.querySelector("i").outerHTML : "";
+      const text = card.innerText;
+
+      item.innerHTML = `${icon}<span>${text}</span>`;
+      container.appendChild(item);
+    });
+
+    const parent = mindmap.parentElement;
+    const oldList = parent.querySelector(".mobile-mindmap");
+    if (oldList) oldList.remove();
+
+    container.classList.add("mobile-mindmap");
+    parent.appendChild(container);
+
+    branches.forEach(card => card.style.display = "none");
+
+    return;
+  }
+
+  const mobileList = document.querySelector(".mobile-mindmap");
+  if (mobileList) mobileList.remove();
+  branches.forEach(card => card.style.display = "block");
+
   const rect = mindmap.getBoundingClientRect();
   const centerRect = centerImg.getBoundingClientRect();
 
-  // Ponto central do mapa
   const centerX = centerRect.left + centerRect.width / 2 - rect.left;
   const centerY = centerRect.top + centerRect.height / 2 - rect.top;
 
-  // Raio ajustado para manter separação
   const radius = 450;
-
-  // Ângulo base e ajuste vertical para 3 cards por lado
   const baseAngle = Math.PI / 4;
-  const angleOffset = Math.PI / 6;
 
   svg.innerHTML = "";
 
   branches.forEach((card, i) => {
-    // Divisão em 3 cards à esquerda e 3 à direita
-    const side = i < 3 ? -1 : 1; // -1 para esquerda, 1 para direita
-    const index = i % 3; // Índice dentro do grupo de 3
+    const side = i < 3 ? -1 : 1;
+    const index = i % 3;
+    const angle = baseAngle * (index - 1);
 
-    // Ângulo ajustado para simetria perfeita
-    const angle = baseAngle * (index - 1); // Mesmo ângulo para ambos os lados, apenas o side inverte
-
-    // Posição em círculo com simetria
     const x = centerX + (radius * side * Math.cos(angle));
     const y = centerY + (radius * 0.7 * Math.sin(angle));
 
-    // Posiciona o card dinamicamente
     card.style.position = "absolute";
     card.style.left = `${x - card.offsetWidth / 2}px`;
     card.style.top = `${y - card.offsetHeight / 2}px`;
 
-    // Linha com simetria no ponto de controle
-    const controlOffset = 100;
-    const controlX = centerX + (radius / 2 * side) * Math.cos(angle); // Simetria no eixo X
-    const controlY = centerY; // Ponto de controle no mesmo nível vertical do centro para simetria
+    const controlX = centerX + (radius / 2 * side) * Math.cos(angle);
+    const controlY = centerY;
 
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     const d = `M ${centerX},${centerY} Q ${controlX},${controlY} ${x},${y}`;
     path.setAttribute("d", d);
 
-    // Cores das linhas correspondentes aos cards
     const lineColors = ['#3b82f6', '#3b82f6', '#3b82f6', '#1e3a8a', '#1e3a8a','#1e3a8a'];
     path.setAttribute("stroke", lineColors[i % lineColors.length]);
     path.setAttribute("stroke-width", "4");
     path.setAttribute("fill", "none");
     path.setAttribute("stroke-linecap", "round");
 
-    // Cores dos cards (tons de azul)
     const cardColors = ['#60a5fa', '#3b82f6', '#2563eb', '#1e40af', '#1e3a8a', '#1e40af'];
     card.style.background = cardColors[i % cardColors.length];
 
@@ -369,14 +366,10 @@ function renderMindmap() {
   });
 }
 
-// Redesenha no redimensionamento
 window.addEventListener("resize", () => {
   requestAnimationFrame(renderMindmap);
 });
 
-// Redesenha após carregar
 window.addEventListener("load", () => {
   setTimeout(renderMindmap, 200);
 });
-
-
